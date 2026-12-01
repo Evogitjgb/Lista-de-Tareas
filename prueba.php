@@ -13,10 +13,8 @@
     $json->guardar($tareas);
     
     foreach ($json->cargar() as $tarea) {
-        echo $tarea->getId() . " - ";
-        echo $tarea->getEtiqueta(). " (";
-        echo $tarea->estaHecha() ? "hecha" : "pendiente";
-        echo ") " . PHP_EOL;
+        $estado = $tarea->estaHecha() ? "hecha" : "pendiente";
+        echo $tarea->getId() . " - ". $tarea->getEtiqueta(). " ({$estado}) " . PHP_EOL;
     }
 
 ?>
