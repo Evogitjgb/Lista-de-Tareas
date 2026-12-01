@@ -10,5 +10,17 @@
         "texto": "Pagar la luz",
         "hecha": false,
         "tipo": "urgente"
+    },
+    {
+        "id": 3,
+        "texto": "Llamar a Georgina",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 4,
+        "texto": "Comprar bombilla",
+        "hecha": false,
+        "tipo": "urgente"
     }
 ]
