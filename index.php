@@ -28,7 +28,24 @@
                 }
                 $almacen->guardar($tareas);
             }
-        } 
+        } elseif (($_POST["accion"] ?? "") === "completar") {
+            $id = (int)($_POST["id"] ?? 0);
+            foreach ($tareas as $tarea) {
+                if ($tarea->getId() === $id) {
+                    $tarea->marcarHecha();
+                }
+            }
+            $almacen->guardar($tareas);
+        } elseif (($_POST["accion"] ?? "") === "borrar") {
+            $id = (int)($_POST["id"] ?? 0);
+            $nuevasTareas = [];
+            foreach ($tareas as $tarea) {
+                if ($tarea->getId() !== $id) {
+                    $nuevasTareas[] = $tarea;
+                }
+            }
+            $almacen->guardar($nuevasTareas);
+        }
     }
 ?>
 <!DOCTYPE html>
@@ -36,6 +53,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .hecha {
+            text-decoration: line-through;
+        }
+
+        .urgente {
+            color: red;
+        }
+</style>
     <title>Lista de tareas</title>
 </head>
 <body>
@@ -47,7 +73,7 @@
 
         <label for="texto">Nueva tarea:</label>
         <input type="text" name="texto" id="texto">
-
+        <br>
         <label>
             <input type="checkbox" name="urgente" value="1">
             Tarea urgente
@@ -61,8 +87,23 @@
     <?php endif; ?>
     <ul>
     <?php foreach ($tareas as $tarea): ?>
-        <li>
-            <?= $tarea->getId() ?> - <?= htmlspecialchars($tarea->getEtiqueta(), ENT_QUOTES, "UTF-8") ?> (<?= $tarea->estaHecha() ? "Hecha" : "Pendiente" ?>)
+        <li class="<?= ($tarea->estaHecha() ? "hecha" : "") . ($tarea->getTipo() === "urgente" ? " urgente" : "") ?>">
+            <?= $tarea->getId() ?> - 
+            <?= htmlspecialchars($tarea->getEtiqueta(), ENT_QUOTES, "UTF-8") ?> 
+            (<?= $tarea->estaHecha() ? "Hecha" : "Pendiente" ?>)
+            <?php if (!$tarea->estaHecha()): ?>
+                <form method="post">
+                    <input type="hidden" name="accion" value="completar">
+                    <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                    <button type="submit">Hecha</button>
+                </form>
+            <?php endif; ?>
+            <form method="post">
+                <input type="hidden" name="accion" value="borrar">
+                <input type="hidden" name="id" value="<?= $tarea->getId() ?>">
+                <button type="submit">Borrar</button>
+            </form>
+            <br>
         </li>
     <?php endforeach; ?>
     </ul>
