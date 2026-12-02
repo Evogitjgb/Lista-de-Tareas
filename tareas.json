@@ -8,7 +8,7 @@
     {
         "id": 2,
         "texto": "Pagar la luz",
-        "hecha": false,
+        "hecha": true,
         "tipo": "urgente"
     },
     {
@@ -38,6 +38,12 @@
     },
     {
         "id": 7,
+        "texto": "Pagar Facturas",
+        "hecha": false,
+        "tipo": "urgente"
+    },
+    {
+        "id": 8,
         "texto": "Pagar Facturas",
         "hecha": false,
         "tipo": "urgente"

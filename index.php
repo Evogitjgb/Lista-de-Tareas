@@ -2,11 +2,13 @@
 
     require_once __DIR__ . "/src/Tarea.php";
     require_once __DIR__ . "/src/TareaUrgente.php";
+    require_once __DIR__ . "/src/TareaConFecha.php";
     require_once __DIR__ . "/src/Almacen.php";
     require_once __DIR__ . "/src/AlmacenJson.php";
-    require_once __DIR__ . "/src/TareaConFecha.php";
+    require_once __DIR__ . "/src/AlmacenCsv.php";
+    
 
-    $almacen = new AlmacenJson(__DIR__ . "/tareas.json");
+    $almacen = new AlmacenCsv(__DIR__ . "/tareas.csv");
     $tareas = $almacen->cargar();
     
     $hechas = 0;

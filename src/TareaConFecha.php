@@ -1,7 +1,7 @@
 <?php
 
     class TareaConFecha extends Tarea {
-        private string $fechaLimite;
+        protected string $fechaLimite;
 
         public function __construct(int $id, string $texto, string $fechaLimite, bool $hecha = false)
         {
