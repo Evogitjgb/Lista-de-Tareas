@@ -4,6 +4,7 @@
     require_once __DIR__ . "/src/TareaUrgente.php";
     require_once __DIR__ . "/src/Almacen.php";
     require_once __DIR__ . "/src/AlmacenJson.php";
+    require_once __DIR__ . "/src/TareaConFecha.php";
 
     $almacen = new AlmacenJson(__DIR__ . "/tareas.json");
     $tareas = $almacen->cargar();
@@ -41,13 +42,19 @@
                     $maxId = max($tarea->getId(), $maxId);
                 }
                 $id = $maxId + 1;
-                if (isset($_POST['urgente'])) {
+
+               $fecha = trim($_POST["fecha"] ?? "");
+                if (isset($_POST["urgente"])) {
                     $urgente = new TareaUrgente($id, $texto);
                     $tareas[] = $urgente;
+                } elseif ($fecha !== "") {
+                    $conFecha = new TareaConFecha($id, $texto, $fecha);
+                    $tareas[] = $conFecha;
                 } else {
                     $normal = new Tarea($id, $texto);
                     $tareas[] = $normal;
                 }
+
                 $almacen->guardar($tareas);
             }
         } elseif (($_POST["accion"] ?? "") === "completar") {
@@ -95,6 +102,9 @@
 
         <label for="texto">Nueva tarea:</label>
         <input type="text" name="texto" id="texto">
+        <br>
+        <label for="fecha">Fecha límite:</label>
+        <input type="date" name="fecha" id="fecha">
         <br>
         <label>
             <input type="checkbox" name="urgente" value="1">

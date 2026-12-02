@@ -23,6 +23,8 @@
             foreach ($datos as $dato) {
                 if ($dato["tipo"] === "urgente") {
                     $tareas[] = new TareaUrgente($dato["id"], $dato["texto"], $dato["hecha"]);
+                } elseif ($dato["tipo"] === "fecha") {
+                    $tareas[] = new TareaConFecha($dato["id"], $dato["texto"], $dato["fechaLimite"], $dato["hecha"]);
                 } else {
                     $tareas[] = new Tarea($dato["id"], $dato["texto"], $dato["hecha"]);
                 }

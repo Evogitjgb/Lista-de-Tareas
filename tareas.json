@@ -22,5 +22,24 @@
         "texto": "Comprar bombilla",
         "hecha": false,
         "tipo": "urgente"
+    },
+    {
+        "id": 5,
+        "texto": "Limpiar",
+        "hecha": false,
+        "tipo": "normal"
+    },
+    {
+        "id": 6,
+        "texto": "Comprar regalo Navidad",
+        "hecha": false,
+        "tipo": "fecha",
+        "fechaLimite": "2026-12-23"
+    },
+    {
+        "id": 7,
+        "texto": "Pagar Facturas",
+        "hecha": false,
+        "tipo": "urgente"
     }
 ]
