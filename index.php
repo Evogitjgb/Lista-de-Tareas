@@ -7,14 +7,36 @@
 
     $almacen = new AlmacenJson(__DIR__ . "/tareas.json");
     $tareas = $almacen->cargar();
+    
+    $hechas = 0;
+    $pendientes = 0;
+    foreach ($tareas as $tarea) {
+        if ($tarea->estaHecha()) {
+            $hechas++;
+        } else {
+            $pendientes++;
+        }
+    }
+
+    $filtro = $_GET['filtro'] ?? 'todas';
+    $visibles = [];
+
+    foreach ($tareas as $tarea) {
+        if (($filtro === "pendientes" && $tarea->estaHecha()) || ($filtro === "hechas" && !$tarea->estaHecha())) {
+            continue;
+        } else {
+            $visibles[] = $tarea;
+        }
+    }
+
     $error = "";
-    $maxId = 0;
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
         if (($_POST["accion"] ?? "") === "nueva") {
             $texto = trim($_POST["texto"] ?? "");
             if ($texto === "") {
                 $error = "Escribe el texto de la tarea";
             } else {
+                $maxId = 0;
                 foreach ($tareas as $tarea) {
                     $maxId = max($tarea->getId(), $maxId);
                 }
@@ -85,8 +107,13 @@
     <?php if ($error !== ""): ?>
         <p><?= htmlspecialchars($error, ENT_QUOTES, "UTF-8") ?></p>
     <?php endif; ?>
+    <nav>
+        <a href="?filtro=todas">Todas (<?= count($tareas) ?>)</a>
+        <a href="?filtro=pendientes">Pendientes (<?= $pendientes ?>)</a>
+        <a href="?filtro=hechas">Hechas (<?= $hechas ?>)</a>
+    </nav>
     <ul>
-    <?php foreach ($tareas as $tarea): ?>
+    <?php foreach ($visibles as $tarea): ?>
         <li class="<?= ($tarea->estaHecha() ? "hecha" : "") . ($tarea->getTipo() === "urgente" ? " urgente" : "") ?>">
             <?= $tarea->getId() ?> - 
             <?= htmlspecialchars($tarea->getEtiqueta(), ENT_QUOTES, "UTF-8") ?> 
